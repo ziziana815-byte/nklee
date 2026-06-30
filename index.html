@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 할 일</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- 사이드바 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">✓</span>
+        <span class="brand-name">My Todo</span>
+      </div>
+
+      <nav class="nav-group">
+        <p class="nav-label">상태</p>
+        <button class="nav-item active" data-filter="all" type="button">
+          <span class="nav-icon">▤</span> 전체
+        </button>
+        <button class="nav-item" data-filter="active" type="button">
+          <span class="nav-icon">◷</span> 진행 중
+        </button>
+        <button class="nav-item" data-filter="completed" type="button">
+          <span class="nav-icon">✔</span> 완료
+        </button>
+      </nav>
+
+      <nav class="nav-group">
+        <p class="nav-label">카테고리</p>
+        <button class="nav-item cat-item active" data-category="all" type="button">
+          <span class="nav-dot dot-all"></span> 전체
+        </button>
+        <button class="nav-item cat-item" data-category="업무" type="button">
+          <span class="nav-dot dot-업무"></span> 업무
+        </button>
+        <button class="nav-item cat-item" data-category="개인" type="button">
+          <span class="nav-dot dot-개인"></span> 개인
+        </button>
+        <button class="nav-item cat-item" data-category="공부" type="button">
+          <span class="nav-dot dot-공부"></span> 공부
+        </button>
+      </nav>
+    </aside>
+
+    <!-- 메인 영역 -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>오늘의 할 일</h1>
+          <p class="topbar-sub" id="todayLabel"></p>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="할 일 검색">
+        </div>
+      </header>
+
+      <!-- 요약 카드 -->
+      <section class="summary-cards">
+        <div class="card">
+          <p class="card-label">전체</p>
+          <p class="card-value" id="totalCount">0</p>
+        </div>
+        <div class="card">
+          <p class="card-label">진행 중</p>
+          <p class="card-value" id="activeCount">0</p>
+        </div>
+        <div class="card">
+          <p class="card-label">완료</p>
+          <p class="card-value" id="completedCount">0</p>
+        </div>
+        <div class="card card-progress">
+          <p class="card-label">완료율</p>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <p class="card-value-sm" id="progressText">0%</p>
+        </div>
+      </section>
+
+      <!-- 입력 영역 -->
+      <section class="input-area">
+        <input type="text" id="todoInput" placeholder="할 일을 입력하세요" maxlength="100">
+        <select id="categorySelect">
+          <option value="업무">업무</option>
+          <option value="개인">개인</option>
+          <option value="공부">공부</option>
+        </select>
+        <input type="date" id="dueDateInput">
+        <button id="addBtn" type="button">+ 추가</button>
+      </section>
+
+      <!-- 표 영역 -->
+      <section class="table-area">
+        <div class="table-toolbar">
+          <span id="resultCount" class="result-count"></span>
+          <label class="sort-label">
+            정렬
+            <select id="sortSelect">
+              <option value="createdDesc">최근 추가순</option>
+              <option value="createdAsc">오래된 순</option>
+              <option value="dueAsc">마감일 임박순</option>
+              <option value="titleAsc">이름순</option>
+            </select>
+          </label>
+        </div>
+
+        <table class="todo-table">
+          <thead>
+            <tr>
+              <th class="col-check"></th>
+              <th class="col-title">제목</th>
+              <th class="col-category">카테고리</th>
+              <th class="col-due">마감일</th>
+              <th class="col-status">상태</th>
+              <th class="col-actions">작업</th>
+            </tr>
+          </thead>
+          <tbody id="todoList"></tbody>
+        </table>
+        <p id="emptyMessage" class="empty-message">표시할 할 일이 없습니다.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

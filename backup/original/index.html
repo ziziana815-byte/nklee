@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 할 일</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>오늘의 할 일</h1>
+    </header>
+
+    <section class="summary">
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-text" id="progressText">완료율: 0% (0/0)</p>
+    </section>
+
+    <section class="input-area">
+      <input type="text" id="todoInput" placeholder="할 일을 입력하세요" maxlength="100">
+      <select id="categorySelect">
+        <option value="업무">업무</option>
+        <option value="개인">개인</option>
+        <option value="공부">공부</option>
+      </select>
+      <button id="addBtn" type="button">추가</button>
+    </section>
+
+    <section class="filter-area">
+      <button class="filter-btn active" data-filter="all" type="button">전체</button>
+      <button class="filter-btn" data-filter="active" type="button">진행 중</button>
+      <button class="filter-btn" data-filter="completed" type="button">완료</button>
+    </section>
+
+    <section class="list-area">
+      <ul id="todoList" class="todo-list"></ul>
+      <p id="emptyMessage" class="empty-message">할 일이 없습니다.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
